@@ -93,33 +93,6 @@ The script exercises login, CRUD, validation, CSRF, seat accounting, booking pri
 7. In **Admin → Settings** fill in phone, email, WhatsApp, address and social links; replace placeholder imagery; review sample tours, prices and policy pages.
 8. Submit `https://www.yatrawin.com/sitemap.xml` to Google Search Console.
 
-## Deploy on Railway (Docker + managed MySQL)
-
-The repo contains a `Dockerfile`, `railway.json` and `docker/` config. The container runs Apache + PHP 8.3, listens on Railway's `$PORT`, and on first start creates the schema, demo content and the first admin (only if the database is empty, so redeploys never touch live data).
-
-1. **New Project → Deploy from GitHub repo** → pick `yatrawin`. Railway builds the Dockerfile.
-2. In the same project **+ New → Database → MySQL**.
-3. Open the web service → **Variables** and add:
-   | Variable | Value |
-   |---|---|
-   | `MYSQLHOST` | `${{MySQL.MYSQLHOST}}` |
-   | `MYSQLPORT` | `${{MySQL.MYSQLPORT}}` |
-   | `MYSQLUSER` | `${{MySQL.MYSQLUSER}}` |
-   | `MYSQLPASSWORD` | `${{MySQL.MYSQLPASSWORD}}` |
-   | `MYSQLDATABASE` | `${{MySQL.MYSQLDATABASE}}` |
-   | `APP_ENV` | `production` |
-   | `APP_URL` | your public URL, e.g. `https://yatrawin-production.up.railway.app` (no trailing slash) |
-   | `ADMIN_EMAIL` | the first Super Admin's email |
-   | `ADMIN_PASSWORD` | a strong password, at least 10 characters (used once, on first start) |
-   | `SEED_DEMO_DATA` | optional: `0` to skip the sample tours/destinations |
-   (`${{MySQL.…}}` is Railway's reference syntax; the service name must match your database service.)
-4. **Settings → Networking → Generate Domain** (or attach your own domain, then update `APP_URL`).
-5. **Uploads:** Railway's disk is wiped on every deploy, so add a **Volume** to the web service mounted at `/var/www/html/uploads`, otherwise admin-uploaded images are lost.
-6. Open `/admin`, sign in, change the password, then fill in **Settings**.
-7. After the first successful start, delete `ADMIN_PASSWORD` from the variables.
-
-Pushing to `main` redeploys automatically. Render has no managed MySQL, so Railway (or any host with MySQL) is the simpler fit for this project.
-
 ## Security checklist
 - [x] PDO prepared statements everywhere; output escaped
 - [x] `password_hash` / `password_verify`; rehash on login when needed
