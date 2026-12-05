@@ -1,0 +1,9 @@
+.git
+.env
+tools
+docs
+reference
+uploads/*
+!uploads/.htaccess
+node_modules
+*.md
