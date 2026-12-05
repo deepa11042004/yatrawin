@@ -1,0 +1,16 @@
+:root {
+  --navy: #123D75; --blue: #1760A8; --orange: #F59A16; --orange-dark: #d97f00;
+  --white: #fff; --bg: #ECF2F7; --text: #182334; --muted: #5d6b82; --line: #dbe4ee;
+  --ink: #06142E; --dark: #06142E; --dark-card: #0e2347; --sky: #c9e3f7;
+  --navy-deep: #0b2850;
+  --font-body: 'Inter Tight', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-head: 'Inter Tight', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --radius: 30px; --radius-sm: 18px; --radius-lg: 38px;
+  --shadow-sm: 0 2px 10px rgba(18, 61, 117, .08);
+  --shadow: 0 14px 40px rgba(18, 61, 117, .14);
+  --shadow-lg: 0 28px 70px rgba(11, 40, 80, .28);
+  --container: 1280px; --gutter: clamp(18px, 4vw, 40px);
+  --section: clamp(64px, 9vw, 120px);
+  --ease: cubic-bezier(.22, .61, .36, 1);
+  --header-h: 84px;
+}

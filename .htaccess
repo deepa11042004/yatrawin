@@ -1,0 +1,56 @@
+# Yatrawin – Apache configuration
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# If the site lives in a sub-folder (e.g. /yatrawin), set: RewriteBase /yatrawin/
+# RewriteBase /
+
+# Force HTTPS in production (uncomment once an SSL certificate is installed)
+# RewriteCond %{HTTPS} !=on
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Block private files and folders
+RewriteRule ^(\.env|\.git|config/|database/|includes/|tools/|docs/|api/(core|models|controllers|routes|middleware|validators|responses)/) - [F,L]
+RewriteRule ^uploads/.*\.(php|phtml|phar|php[0-9])$ - [F,L]
+
+# REST API
+RewriteRule ^api/v1(/.*)?$ api/index.php [L,QSA]
+
+# Clean URLs
+RewriteRule ^tours/([a-z0-9-]+)/?$ tour-details.php?slug=$1 [L,QSA]
+RewriteRule ^destinations/([a-z0-9-]+)/?$ destination-details.php?slug=$1 [L,QSA]
+RewriteRule ^blog/([a-z0-9-]+)/?$ blog-post.php?slug=$1 [L,QSA]
+RewriteRule ^legal/([a-z0-9-]+)/?$ legal.php?page=$1 [L,QSA]
+RewriteRule ^sitemap\.xml$ sitemap.php [L]
+RewriteRule ^robots\.txt$ robots.php [L]
+
+# Extensionless pages (about -> about.php)
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^([a-z0-9-]+)/?$ $1.php [L]
+</IfModule>
+
+ErrorDocument 404 /404.php
+
+# Static asset caching
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType text/css "access plus 1 week"
+  ExpiresByType application/javascript "access plus 1 week"
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
+</IfModule>

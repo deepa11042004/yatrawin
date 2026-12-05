@@ -1,0 +1,12 @@
+# secrets / local config
+.env
+# user uploads (keep the folder + its .htaccess)
+uploads/*
+!uploads/.htaccess
+!uploads/.gitkeep
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
