@@ -122,9 +122,8 @@
   /* ---------- global behaviours ---------- */
   document.addEventListener('DOMContentLoaded', () => {
     // header
-    const header = document.getElementById('siteHeader'), toggle = document.getElementById('navToggle'), nav = document.getElementById('primaryNav');
+    const toggle = document.getElementById('navToggle'), nav = document.getElementById('primaryNav');
     const onScroll = () => {
-      header && header.classList.toggle('is-stuck', window.scrollY > 24);
       const t = document.getElementById('toTop'); t && t.classList.toggle('is-shown', window.scrollY > 700);
     };
     onScroll(); window.addEventListener('scroll', onScroll, { passive: true });

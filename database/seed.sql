@@ -12,15 +12,15 @@ INSERT INTO website_settings (setting_key, setting_value) VALUES
  ('tagline','Comfort | Luxury | Peace'),
  ('logo','assets/logo/logo-trimmed.png'),
  ('favicon','assets/logo/favicon.png'),
- ('contact_email',''),
- ('phone',''),
+ ('contact_email','customercare@yatrawin.com'),
+ ('phone','+91 89294 10374'),
  ('whatsapp',''),
  ('address',''),
  ('instagram','https://www.instagram.com/yatrawin/'),
  ('facebook',''),
  ('youtube',''),
  ('footer_description','Discover incredible destinations, explore exciting group tours, and create unforgettable holiday memories with Yatrawin.'),
- ('copyright','© 2026 Yatrawin. All Rights Reserved.'),
+ ('copyright','© 2026 Yatrawin, a unit of Vedawin Resort & Services Private Limited. All Rights Reserved.'),
  ('seo_title','Yatrawin – Explore Group Tours, Holiday Packages & Travel Experiences'),
  ('seo_description','Explore exciting group tours, customized holiday packages, adventure trips and luxury holidays with Yatrawin. Discover beautiful destinations and make unforgettable memories.');
 

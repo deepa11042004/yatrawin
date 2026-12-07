@@ -20,10 +20,8 @@
 @keyframes spin { to { transform: rotate(360deg); } }
 
 /* ---------- Header ---------- */
-.site-header { position: fixed; z-index: 100; top: 14px; left: 0; right: 0; transition: top .3s var(--ease); pointer-events: none; }
+.site-header { position: absolute; z-index: 100; top: 14px; left: 0; right: 0; transition: top .3s var(--ease); pointer-events: none; }
 .site-header__bar { display: flex; align-items: center; justify-content: space-between; gap: 20px; background: #fff; border-radius: 22px; padding: 10px 14px 10px 22px; box-shadow: var(--shadow-sm); pointer-events: auto; transition: box-shadow .3s, padding .3s; }
-.site-header.is-stuck { top: 8px; }
-.site-header.is-stuck .site-header__bar { box-shadow: var(--shadow); }
 .brand img { height: 44px; width: auto; }
 .nav { display: flex; align-items: center; gap: 28px; }
 .nav ul { display: flex; gap: 6px; }
