@@ -80,6 +80,12 @@ h3 { font-size: 1.35rem; font-weight: 500; letter-spacing: -.02em; }
 .hero__card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); } .hero__card-img:hover img { transform: scale(1.06); }
 .hero__card-tag { position: absolute; left: 12px; bottom: 12px; background: rgba(255, 255, 255, .92); color: var(--ink); border-radius: 999px; padding: 8px 14px; font-weight: 600; font-size: .85rem; display: flex; gap: 8px; align-items: center; }
 .hero__tag { display: none; }
+/* headline and card start below the big wordmark instead of overlapping it */
+@media (min-width: 641px) {
+  .hero { padding-top: calc(70px + clamp(5.5rem, 21vw, 21rem)); }
+  .hero__grid { align-items: flex-start; }
+  .hero__card { align-self: flex-start; margin-bottom: 0; }
+}
 @media (max-width: 1020px) { .hero__card { display: none; } .hero { padding-bottom: 150px; } }
 
 .search-panel { margin-top: -100px; }
