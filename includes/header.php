@@ -47,7 +47,7 @@ $ld = array_merge($ld, $meta['jsonld']);
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header" id="siteHeader">
   <div class="container site-header__bar">
-    <a class="brand" href="<?= e(url()) ?>" aria-label="<?= e(setting('site_name', 'Yatrawin')) ?> home"><img src="<?= e(img($logo)) ?>" alt="<?= e(setting('site_name', 'Yatrawin')) ?>" width="122" height="44"></a>
+    <a class="brand" href="<?= e(url()) ?>" aria-label="<?= e(setting('site_name', 'Yatrawin')) ?> home"><img src="<?= e(asset('assets/logo/logo-white.png')) ?>" alt="<?= e(setting('site_name', 'Yatrawin')) ?>" width="520" height="127"></a>
     <nav class="nav" id="primaryNav" aria-label="Primary">
       <ul>
         <?php foreach ($nav as [$label, $path, $key]): ?>
