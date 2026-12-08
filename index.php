@@ -46,8 +46,8 @@ $exp = [
     </div>
     <aside class="hero__card reveal" aria-label="Plan your trip">
       <p class="hero__card-title"><i></i>Plan your next vacation</p>
-      <p>Group tours, customized itineraries and holiday packages planned around you.</p>
-      <a class="hero__card-img" href="<?= e(url('group-tours')) ?>"><img src="<?= e(asset('assets/images/photos/couple-hiking.webp')) ?>" alt="Two hikers enjoying a mountain view" width="600" height="420" loading="eager"><span class="hero__card-tag">Upcoming group tours <?= icon('arrow') ?></span></a>
+      <p>Our next tour is going to Manali on 8th, 9th and 10th January.</p>
+      <a class="hero__card-img" href="<?= e(url('booking?tour=manali-group-tour')) ?>"><img src="<?= e(asset('assets/images/photos/couple-hiking.webp')) ?>" alt="Two hikers enjoying a mountain view" width="600" height="420" loading="eager"><span class="hero__card-alert">Seats are filling fast, hurry up!</span><span class="hero__card-tag">Book Now <?= icon('arrow') ?></span></a>
     </aside>
   </div>
 </section>
