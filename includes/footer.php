@@ -41,7 +41,7 @@ $services = ['Group Tours', 'Customized Itineraries', 'Adventure Tours', 'Luxury
   </div>
   <div class="container footer-bottom">
     <p><?= e(setting('copyright', '© ' . date('Y') . ' Yatrawin. All Rights Reserved.')) ?></p>
-    <ul><li><a href="<?= e(url('legal/privacy-policy')) ?>">Privacy Policy</a></li><li><a href="<?= e(url('legal/terms-and-conditions')) ?>">Terms &amp; Conditions</a></li><li><a href="<?= e(url('legal/cancellation-refund-policy')) ?>">Cancellation &amp; Refund Policy</a></li><li><a href="<?= e(url('legal/image-credits')) ?>">Image Credits</a></li></ul>
+    <ul><li><a href="<?= e(url('legal/privacy-policy')) ?>">Privacy Policy</a></li><li><a href="<?= e(url('legal/terms-and-conditions')) ?>">Terms &amp; Conditions</a></li><li><a href="<?= e(url('legal/cancellation-refund-policy')) ?>">Cancellation &amp; Refund Policy</a></li></ul>
   </div>
 </footer>
 <?php if ($wa): ?><a class="wa-float" href="<?= e($wa) ?>" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><?= icon('whatsapp') ?></a><?php endif; ?>

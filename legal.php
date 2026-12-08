@@ -12,8 +12,8 @@ include __DIR__ . '/includes/header.php';
 page_banner($title, '', 'assets/images/photos/wide-trekker.webp', $crumbs, 'Legal');
 ?>
 <section class="section"><div class="container prose">
-  <p class="review-note">These are starter drafts and not final legal terms. They should be reviewed against Yatrawin's actual booking, refund and privacy practices before the site goes live.</p>
   <p class="lead"><?= e($intro) ?></p>
   <?php foreach ($sections as $i => [$h, $t]): ?><h2><?= ($i + 1) . '. ' . e($h) ?></h2><p><?= e($t) ?></p><?php endforeach; ?>
+  <?php if ($page === 'terms-and-conditions'): ?><p>Some photographs on this website are used under open licences. See <a href="<?= e(url('legal/image-credits')) ?>">photo credits</a>.</p><?php endif; ?>
 </div></section>
 <?php include __DIR__ . '/includes/footer.php'; ?>
