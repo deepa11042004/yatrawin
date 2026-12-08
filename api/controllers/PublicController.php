@@ -28,7 +28,7 @@ final class PublicController {
         $t ? Response::success($t) : Response::error('Tour not found', 404);
     }
     public static function featuredTours(Request $r): void {
-        $res = TourModel::list(['featured' => 1, 'sort' => 'newest'], 1, max(1, min(12, (int) $r->input('limit', 6))));
+        $res = TourModel::list(['featured' => 1, 'sort' => 'newest'], 1, max(1, min(48, (int) $r->input('limit', 6))));
         Response::success($res['items']);
     }
     public static function groupTours(Request $r): void { Response::success(TourModel::groupDepartures()); }

@@ -107,7 +107,7 @@ $exp = [
       <h2>Find Your Next Holiday, With Room for Personal Details.</h2>
       <p class="lead">Explore destinations, compare tour details, and choose the journey that matches your travel plans.</p>
     </div>
-    <div class="grid grid--2 tours-dark" id="featuredTours"><div class="loader"></div></div>
+    <div id="featuredTours"><div class="loader"></div></div>
     <p class="center mt"><a class="btn btn--light btn--arrow" href="<?= e(url('tours')) ?>">View All Tour Packages</a></p>
   </div>
 </section>

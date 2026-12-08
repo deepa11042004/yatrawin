@@ -21,6 +21,30 @@
     cards.forEach((c) => io.observe(c));
   }
 
+  /* Featured packages under one heading per destination. Unlisted destinations follow in the order received. */
+  const DEST_ORDER = ['manali', 'kashmir', 'jim-corbett', 'dubai', 'bali', 'shimla', 'kasol'];
+  function byDestination(tours) {
+    const groups = new Map();
+    tours.forEach((t) => { if (!groups.has(t.destination_slug)) groups.set(t.destination_slug, []); groups.get(t.destination_slug).push(t); });
+    const rank = (slug) => { const i = DEST_ORDER.indexOf(slug); return i < 0 ? DEST_ORDER.length : i; };
+    return [...groups].sort((a, b) => rank(a[0]) - rank(b[0])).map(([slug, list]) => `<div class="tour-group"><div class="tour-group__head"><h3 class="tour-group__title"><a href="${url('destinations/' + slug)}">${esc(list[0].destination)}</a></h3><div class="tour-group__nav"><button type="button" data-dir="-1" aria-label="Previous ${esc(list[0].destination)} packages">&larr;</button><button type="button" data-dir="1" aria-label="Next ${esc(list[0].destination)} packages">&rarr;</button></div></div><div class="tours-dark tour-slider" tabindex="0" role="region" aria-label="${esc(list[0].destination)} tour packages">${list.map(C.tourCard).join('')}</div></div>`).join('');
+  }
+
+  /* Arrow buttons for each slider: disabled at the ends, hidden when every card already fits. */
+  function initSliders(root) {
+    $$('.tour-group', root).forEach((group) => {
+      const track = $('.tour-slider', group), nav = $('.tour-group__nav', group), [prev, next] = $$('button', nav);
+      const update = () => {
+        const max = track.scrollWidth - track.clientWidth;
+        nav.hidden = max <= 4; prev.disabled = track.scrollLeft <= 4; next.disabled = track.scrollLeft >= max - 4;
+      };
+      nav.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) track.scrollBy({ left: +b.dataset.dir * track.clientWidth, behavior: 'smooth' }); });
+      track.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    });
+  }
+
   const pages = {};
 
   /* ===== HOME ===== */
@@ -36,7 +60,7 @@
     } else failBox($('#destTrack'), dests.reason);
     if (cats.status === 'fulfilled') fillSelect($('#hsType'), cats.value.data, 'Any tour type');
 
-    api('featured-tours', { query: { limit: 6 } }).then((r) => render($('#featuredTours'), r.data.length ? r.data.map(C.tourCard).join('') : C.empty('Tour packages coming soon', 'Our team is preparing new packages. Please check back shortly or send us an enquiry.', `<a class="btn btn--primary" href="${url('contact')}">Plan a Customized Trip</a>`)))
+    api('featured-tours', { query: { limit: 48 } }).then((r) => { render($('#featuredTours'), r.data.length ? byDestination(r.data) : C.empty('Tour packages coming soon', 'Our team is preparing new packages. Please check back shortly or send us an enquiry.', `<a class="btn btn--primary" href="${url('contact')}">Plan a Customized Trip</a>`)); initSliders($('#featuredTours')); })
       .catch((e) => failBox($('#featuredTours'), e));
 
     api('testimonials').then((r) => {

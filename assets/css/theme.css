@@ -153,6 +153,19 @@ h3 { font-size: 1.35rem; font-weight: 500; letter-spacing: -.02em; }
 .tour-card__foot { border-top: 1px solid var(--line); border-top-style: solid; }
 .price strong { font-family: var(--font-head); font-weight: 500; letter-spacing: -.03em; color: var(--ink); }
 
+.tour-group + .tour-group { margin-top: 56px; }
+.tour-group__head { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 22px; padding-bottom: 14px; border-bottom: 1px solid rgba(255, 255, 255, .14); }
+.tour-group__title { font-size: clamp(1.7rem, 3.2vw, 2.4rem); margin: 0; }
+.tour-group__nav { display: flex; gap: 10px; } .tour-group__nav[hidden] { display: none; }
+.tour-group__nav button { width: 46px; height: 46px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .12); color: #fff; font-size: 1.2rem; cursor: pointer; transition: background .25s, opacity .25s; }
+.tour-group__nav button:hover:not(:disabled) { background: var(--blue); } .tour-group__nav button:disabled { opacity: .35; cursor: default; }
+.tour-slider { display: flex; gap: 22px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.tour-slider::-webkit-scrollbar { display: none; }
+/* no vertical movement inside the slider: a lifted or sliding card would be clipped at the top */
+.tour-slider > .tour-card, .tour-slider > .tour-card:hover { transform: none; }
+.tour-slider > .tour-card { flex: 0 0 calc((100% - 22px) / 2); min-width: 0; scroll-snap-align: start; }
+@media (max-width: 1020px) { .tour-slider > .tour-card { flex-basis: 88%; } }
+.tour-group__title a { color: #fff; } .tour-group__title a:hover { color: var(--orange); }
 .tours-dark { grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 22px; }
 .tours-dark .tour-card { flex-direction: row; background: var(--dark-card); color: #b9c8de; border-radius: 32px; padding: 10px; align-items: stretch; }
 .tours-dark .tour-card:hover { box-shadow: 0 24px 60px rgba(0, 0, 0, .35); }
