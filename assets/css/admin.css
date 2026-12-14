@@ -52,3 +52,12 @@ dialog { border: 0; border-radius: 18px; padding: 0; width: min(920px, 96vw); ma
 dialog[open] { display: flex; flex-direction: column; overflow: hidden; }
 dialog form { display: flex; flex-direction: column; min-height: 0; flex: 1; }
 .dlg-body { flex: 1; max-height: none; }
+/* login: show / hide password */
+.pw-group { display: grid; gap: 5px; }
+.pw-wrap { position: relative; display: grid; } .pw-wrap input { width: 100%; padding-right: 52px; }
+.pw-toggle { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 10px; background: transparent; color: var(--navy); cursor: pointer; }
+.pw-toggle:hover { background: rgba(18, 61, 117, .08); } .pw-toggle:focus-visible { outline: 2px solid var(--blue); }
+.pw-toggle svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.pw-toggle .i-hide, .pw-toggle[aria-pressed="true"] .i-show { display: none; } .pw-toggle[aria-pressed="true"] .i-hide { display: block; }
+/* the public photo viewer (added by core.js) is not used in the admin */
+.lightbox { display: none; }
