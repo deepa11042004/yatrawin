@@ -18,8 +18,8 @@ function admin_page(string $module, string $title): void {
     $nav = [
         ['dashboard', 'Dashboard', 'admin/dashboard.php', 'grid'], ['tours', 'Tours', 'admin/tours/', 'map'], ['departures', 'Group Departures', 'admin/departures/', 'cal'],
         ['destinations', 'Destinations', 'admin/destinations/', 'pin'], ['bookings', 'Bookings', 'admin/bookings/', 'ticket'], ['enquiries', 'Enquiries', 'admin/enquiries/', 'mail'],
-        ['testimonials', 'Testimonials', 'admin/testimonials/', 'star'], ['gallery', 'Gallery', 'admin/gallery/', 'img'], ['faqs', 'FAQs', 'admin/faqs/', 'help'],
-        ['blogs', 'Blog', 'admin/blogs/', 'doc'], ['users', 'Admin Users', 'admin/users/', 'users'], ['settings', 'Settings', 'admin/settings/', 'cog'],
+        ['testimonials', 'Testimonials', 'admin/testimonials/', 'star'], ['gallery', 'Gallery', 'admin/gallery/', 'img'],
+        ['users', 'Admin Users', 'admin/users/', 'users'], ['settings', 'Settings', 'admin/settings/', 'cog'],
     ];
     ?><!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
 <title><?= e($title) ?> – Yatrawin Admin</title><link rel="icon" href="<?= e(img(setting('favicon'))) ?>">
